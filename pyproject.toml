@@ -87,6 +87,7 @@ extend-select = ["TID251", "TID253", "ICN"]
 extend-ignore = ["E501"]
 
 [tool.ruff.lint.flake8-tidy-imports.banned-api]
+"factormodels".msg = "Add the factor model in a downstream composition; this package does not depend on FactorModels."
 # A1: this package is a standalone leaf and imports no other package in the OSS stack.
 "qis".msg = "A1: goal-based-allocation is standalone and must not depend on stack packages."
 "optimalportfolios".msg = "A1: goal-based-allocation is standalone and must not depend on stack packages."
