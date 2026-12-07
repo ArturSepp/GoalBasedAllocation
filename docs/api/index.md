@@ -2,16 +2,24 @@
 myst:
   html_meta:
     description: >-
-      API reference for goal-based-allocation: every public export of goal_based_allocation,
-      grouped by capability and linked to the handbook chapters that derive its formulas.
+      Find Python functions to compute terminal wealth and floor survival, solve a mean-variance
+      allocation policy, and price European options under regime switching.
 ---
 
-# Public API reference
+# Goal-Based Allocation Python API Reference
 
 *Author: [Artur Sepp](https://github.com/ArturSepp)*
 
 Project: [GoalBasedAllocation](https://github.com/ArturSepp/GoalBasedAllocation).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/GoalBasedAllocation/blob/main/CITATION.cff).
+
+Choose a task to find the Python functions and their worked examples:
+
+- [Compute terminal wealth and floor survival](../terminal_wealth_distribution.md) with
+  `compute_opportunity_point`.
+- [Solve the mean-variance allocation policy](../mv_optimal_policy.md) with `find_ell`.
+- [Price European calls and puts under regime switching](../european_options.md) with
+  `price_vanilla`.
 
 Public means re-exported from
 [`src/goal_based_allocation/__init__.py`](https://github.com/ArturSepp/GoalBasedAllocation/blob/main/src/goal_based_allocation/__init__.py).
