@@ -2,13 +2,11 @@
 myst:
   html_meta:
     description: >-
-      Numerical Laplace inversion in goal-based-allocation: the Bromwich integral, the
-      Abate-Whitt trapezoidal rule with Euler summation and its aliasing error, the Gaver-Stehfest
-      method and its failure on oscillating functions, checked on transforms with known inverses
-      including Brownian first-passage survival.
+      Invert a Laplace transform in Python with Abate–Whitt and Gaver–Stehfest. Check both
+      against a known inverse and compare their accuracy on an oscillating function.
 ---
 
-# Numerical Laplace inversion
+# Numerical Inverse Laplace Transform in Python
 
 *Author: [Artur Sepp](https://github.com/ArturSepp) / First recorded: [2026-10-01](https://github.com/ArturSepp/GoalBasedAllocation/commit/7a3a3ea0b8f608dd0a890b81a5866cf5a12646a7)*
 
@@ -23,6 +21,26 @@ algorithm of Abate and Whitt (1995) and also provides the Gaver–Stehfest metho
 this chapter states both, derives the accuracy of the first, and shows where the second fails.
 
 ## Overview
+
+Try both algorithms on $1/(p+1)$, whose inverse is $e^{-t}$. At $t=1$ both
+return about 0.36788. Each call returns an array with one entry per transform.
+
+```python
+from math import exp, isclose
+from goal_based_allocation.laplace_inversion import laplace_invert_abate_whitt, laplace_invert_stehfest
+
+def transform(p):
+    return 1.0 / (p + 1.0)
+
+for invert in (laplace_invert_abate_whitt, laplace_invert_stehfest):
+    value = invert(transform, 1.0)[0]
+    print(f"{invert.__name__}: {value:.5f}")
+    assert isclose(value, exp(-1.0), abs_tol=1e-6)
+```
+
+The [worked example](#worked-example) repeats the comparison on a sine wave, where the
+two methods give substantially different errors.
+
 
 The [Laplace framework](laplace_barrier_framework.md) produces transforms that are explicit in the
 Laplace variable $p$ but whose time-domain inverses are not. Inverting them numerically, rather than

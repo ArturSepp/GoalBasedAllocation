@@ -2,13 +2,11 @@
 myst:
   html_meta:
     description: >-
-      The terminal wealth distribution of the floor-protected mean-variance strategy in
-      goal-based-allocation: survived density, floor atom and jump overshoot mapped from the log-gap
-      to wealth, the six Laplace building blocks, closed-form moments, quantiles and the gap to
-      target, reproduced for the balanced mandate and checked by exact simulation.
+      Calculate survival probability, wealth quantiles and the chance of finishing below a wealth
+      floor in Python. Run a ten-year balanced mandate and compare it with exact simulation.
 ---
 
-# The terminal wealth distribution
+# Terminal Wealth Distribution with a Wealth Floor in Python
 
 *Author: [Artur Sepp](https://github.com/ArturSepp) / First recorded: [2026-10-01](https://github.com/ArturSepp/GoalBasedAllocation/commit/7a3a3ea0b8f608dd0a890b81a5866cf5a12646a7)*
 
@@ -26,6 +24,25 @@ of the manuscript.
 
 ## Overview
 
+Start with the paper's balanced mandate. From initial wealth of 100, invest 35% in bonds
+and split the remainder two to one between equity and private equity. With the default advisor
+settings, the strategy starts fully invested in the growth regime, takes no withdrawals and
+runs for ten years. The floor grows at the 2% riskless rate.
+
+```python
+from goal_based_allocation import AdvisorSpec, compute_opportunity_point
+
+point = compute_opportunity_point(w_bd=0.35, spec=AdvisorSpec())
+print(f"Survive without hitting the floor: {point['S']:.1%}")
+print(f"Finish below the floor after a jump: {point['O']:.1%}")
+print(f"Terminal wealth (5th, 50th, 95th percentiles): "
+      f"{point['q5']:.1f}, {point['q50']:.1f}, {point['q95']:.1f}")
+```
+
+Finishing exactly at the floor is a third outcome, reported in `point['F']`.
+The [worked example](#worked-example) reconstructs the distribution and checks it against simulation.
+
+
 The question is what an investor following the policy ends with: the probability of each outcome,
 the expected terminal wealth and its dispersion, and the quantiles a client is shown. Six building
 blocks answer it: survival $Q$, the tilted survivals $\tilde Q(1)$ and $\tilde Q(2)$, the overshoot
@@ -35,9 +52,8 @@ the quantiles need one further inversion on a grid.
 
 `compute_opportunity_point` computes these quantities for the advisor configuration of the
 [opportunity set](investment_opportunity_set.md). This chapter builds them from the public functions
-for any calibrated policy, so that each step can be checked; the worked example obtains the
-balanced mandate's expected wealth of 139.0, standard deviation of 46.1 and survival of 78.7% of
-Table 2, and confirms them with an exact simulation of the gap process.
+for any calibrated policy, so that each step can be checked; the worked example compares the current calculation with Table 2 and checks it against
+an exact simulation of the gap process.
 
 ## Inputs, notation, and assumptions
 
