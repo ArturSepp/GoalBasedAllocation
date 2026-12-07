@@ -2,16 +2,24 @@
 myst:
   html_meta:
     description: >-
-      API reference for goal-based-allocation: every public export of goal_based_allocation,
-      grouped by capability and linked to the handbook chapters that derive its formulas.
+      Find Python functions to compute terminal wealth and floor survival, solve a mean-variance
+      allocation policy, and price European options under regime switching.
 ---
 
-# Public API reference
+# Goal-Based Allocation Python API Reference
 
 *Author: [Artur Sepp](https://github.com/ArturSepp) / First recorded: [2026-08-19](https://github.com/ArturSepp/GoalBasedAllocation/commit/d5a04a57ecb27f8686e2d18046c8546f3eca3577)*
 
 Implemented in [GoalBasedAllocation](https://github.com/ArturSepp/GoalBasedAllocation).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/GoalBasedAllocation/blob/main/CITATION.cff).
+
+Choose a task to find the Python functions and their worked examples:
+
+- [Compute terminal wealth and floor survival](../terminal_wealth_distribution.md) with
+  `compute_opportunity_point`.
+- [Solve the mean-variance allocation policy](../mv_optimal_policy.md) with `find_ell`.
+- [Price European calls and puts under regime switching](../european_options.md) with
+  `price_vanilla`.
 
 Public means re-exported from
 [`src/goal_based_allocation/__init__.py`](https://github.com/ArturSepp/GoalBasedAllocation/blob/main/src/goal_based_allocation/__init__.py).
@@ -140,11 +148,19 @@ Methodology: [Variance swaps and the crash-size premium](../variance_swaps.md).
    goal_based_allocation.SizePremiumCalibration
    goal_based_allocation.occupation_times
    goal_based_allocation.decompose_variance
-   goal_based_allocation.variance_swap_strike
    goal_based_allocation.jump_skew_gap
    goal_based_allocation.variance_risk_premium
    goal_based_allocation.implied_crash_size_from_var_swap
    goal_based_allocation.skew_overidentification_test
+```
+
+```{eval-rst}
+.. autosummary::
+   :toctree: generated
+   :nosignatures:
+   :template: variance_swap_strike.rst
+
+   goal_based_allocation.variance_swap_strike
 ```
 
 ## Module-level objects used by the handbook
