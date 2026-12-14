@@ -244,6 +244,20 @@ def _keep_redirect_stubs_out_of_the_index(app, pagename, templatename, context, 
 
 def setup(app) -> None:
     """Register documentation build hooks."""
+    if os.environ.get("READTHEDOCS") == "True":
+        from sphinx.builders.html import StandaloneHTMLBuilder
+
+        class HostedHTMLBuilder(StandaloneHTMLBuilder):
+            """Link to the version directory without changing the files written to disk."""
+
+            def get_target_uri(self, docname: str, typ: str | None = None) -> str:
+                """Use the directory URL only for the documentation homepage."""
+                if docname == self.config.root_doc:
+                    return ""
+                return super().get_target_uri(docname, typ)
+
+        app.add_builder(HostedHTMLBuilder, override=True)
+
     app.connect("autodoc-process-docstring", _literal_formula_blocks)
     app.connect("html-page-context", _use_root_canonical)
     # sphinx-sitemap writes its XML at the default build-finished priority (500).
