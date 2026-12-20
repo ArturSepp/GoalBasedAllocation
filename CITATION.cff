@@ -21,11 +21,13 @@ keywords:
   - quantitative-finance
   - python
 preferred-citation:
-  type: article
+  type: unpublished
   title: "Dynamic Mean-Variance Portfolio Allocation under Regime-Switching Jump-Diffusions with Absorbing Barriers and Distribution Matching"
   authors:
   - family-names: Sepp
     given-names: Artur
     orcid: "https://orcid.org/0000-0002-7038-1748"
   year: 2026
-  url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6534579"
+  doi: "10.2139/ssrn.6534579"
+  url: "https://ssrn.com/abstract=6534579"
+  notes: "Working paper."

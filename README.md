@@ -128,7 +128,7 @@ Cont, R. and Tankov, P. (2009), *Constant proportion portfolio insurance in the 
 in asset prices*, Mathematical Finance 19(3), 379–401; Abate, J. and Whitt, W. (1995), *Numerical
 inversion of Laplace transforms of probability distributions*, ORSA Journal on Computing 7(1),
 36–43; and the multi-asset allocation frameworks of Sepp, Ossa and Kastenholz (2026, Journal of
-Portfolio Management 52(4), 86–120) and Sepp, Hansen and Kastenholz (2026, under revision at the
+Portfolio Management 52(4), 86–120) and Sepp, Hansen and Kastenholz (2027, forthcoming in The
 Journal of Portfolio Management). The [bibliography](docs/bibliography.md) carries the full list.
 
 ## Overview
@@ -435,12 +435,14 @@ metadata is available in [`CITATION.cff`](CITATION.cff).
 ```
 
 ```bibtex
-@article{Sepp2026GoalBased,
+@unpublished{Sepp2026GoalBased,
   author  = {Sepp, Artur},
   title   = {Dynamic Mean-Variance Portfolio Allocation under Regime-Switching
              Jump-Diffusions with Absorbing Barriers and Distribution Matching},
   year    = {2026},
-  note    = {Available at SSRN: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6534579}
+  note    = {Working paper},
+  doi     = {10.2139/ssrn.6534579},
+  url     = {https://ssrn.com/abstract=6534579}
 }
 ```
 
