@@ -62,7 +62,7 @@ markers = [
 Homepage = "https://github.com/ArturSepp/GoalBasedAllocation"
 Repository = "https://github.com/ArturSepp/GoalBasedAllocation"
 Issues = "https://github.com/ArturSepp/GoalBasedAllocation/issues"
-Documentation = "https://goalbasedallocation.readthedocs.io"
+Documentation = "https://goalbasedallocation.readthedocs.io/en/latest/"
 Changelog = "https://github.com/ArturSepp/GoalBasedAllocation/blob/main/CHANGELOG.md"
 Paper = "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6534579"
 
