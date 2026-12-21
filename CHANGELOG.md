@@ -6,6 +6,13 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.1.post2] - 2026-12-21
+
+### Fixed
+
+- Link directly to the [documentation](https://goalbasedallocation.readthedocs.io/en/latest/) from PyPI.
+  This post-release leaves the public API, calculations and dependencies unchanged.
+
 ## [0.5.1] - 2026-10-22
 
 Documentation-only patch release. Numerical methods, public APIs, dependency requirements and

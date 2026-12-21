@@ -500,7 +500,7 @@ wheels = [
 
 [[package]]
 name = "goal-based-allocation"
-version = "0.5.1"
+version = "0.5.1.post2"
 source = { editable = "." }
 dependencies = [
     { name = "matplotlib" },
