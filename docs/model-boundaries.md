@@ -40,7 +40,7 @@ For discrete multi-asset construction and backtesting, use
 
 ## Scientific boundary
 
-The code accompanies Sepp (2026), *Dynamic Mean-Variance Portfolio Allocation under
-Regime-Switching Jump-Diffusions with Absorbing Barriers and Distribution Matching*. Documentation
+The code accompanies Sepp (2026), [*Dynamic Mean-Variance Portfolio Allocation under
+Regime-Switching Jump-Diffusions with Absorbing Barriers and Distribution Matching*](https://ssrn.com/abstract=6534579). Documentation
 may explain and reproduce the implementation; it does not change the paper's claims, model,
 parameters, or publication status.
