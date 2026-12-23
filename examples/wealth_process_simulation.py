@@ -6,6 +6,7 @@ mandate, driven by the MV-optimal allocation omega*(t). Paths that touch the
 absorbing floor L_t stop and grow at the net floor rate r_c. Overlaid are the
 target trajectory Pi*(t), the expected wealth E[Pi_t], and the floor L_t.
 """
+from enum import Enum
 # packages
 import numpy as np
 import matplotlib
@@ -94,7 +95,13 @@ def expected_wealth(ric, gap, eff) -> tuple[np.ndarray, np.ndarray]:
     return np.r_[0.0, t], np.r_[ric.asset.pi0, e_pi]
 
 
-def main() -> None:
+class Locals(Enum):
+    WEALTH_PROCESS_SIMULATION = 1
+
+
+def run_local(local: Locals) -> None:
+    if local is not Locals.WEALTH_PROCESS_SIMULATION:
+        raise ValueError(f'Unknown local case: {local}')
     eff = mandate_effective_asset(create_paper_mandates(create_paper_assets())['balanced'])
     ell, ric = find_ell(eff, T, TARGET_RETURN, R, C)
     gap = gap_process_asset(ric)
@@ -131,4 +138,4 @@ def main() -> None:
 
 
 if __name__ == '__main__':
-    main()
+    run_local(local=Locals.WEALTH_PROCESS_SIMULATION)

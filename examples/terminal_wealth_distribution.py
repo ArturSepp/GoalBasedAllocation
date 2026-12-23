@@ -8,6 +8,7 @@ The terminal wealth of the stopped MV-optimal strategy has three components:
 All three follow analytically from the Laplace framework. A Monte Carlo
 histogram is overlaid for validation.
 """
+from enum import Enum
 # packages
 import numpy as np
 import matplotlib
@@ -58,7 +59,13 @@ def wealth_density(ric, gap, eff) -> dict:
                 survival=survival, floor_atom=floor_atom, overshoot_mass=overshoot_mass)
 
 
-def main() -> None:
+class Locals(Enum):
+    TERMINAL_WEALTH_DISTRIBUTION = 1
+
+
+def run_local(local: Locals) -> None:
+    if local is not Locals.TERMINAL_WEALTH_DISTRIBUTION:
+        raise ValueError(f'Unknown local case: {local}')
     eff = mandate_effective_asset(create_paper_mandates(create_paper_assets())['balanced'])
     ell, ric = find_ell(eff, T, TARGET_RETURN, R, C)
     gap = gap_process_asset(ric)
@@ -105,4 +112,4 @@ def main() -> None:
 
 
 if __name__ == '__main__':
-    main()
+    run_local(local=Locals.TERMINAL_WEALTH_DISTRIBUTION)

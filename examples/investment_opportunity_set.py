@@ -8,6 +8,7 @@ opportunity set. Two views:
   right - terminal wealth quantile fan vs implied return, with the floor.
 The client's choice reduces to a single point on this curve.
 """
+from enum import Enum
 # packages
 import numpy as np
 import matplotlib
@@ -20,7 +21,13 @@ from goal_based_allocation import AdvisorSpec, build_opportunity_set
 PI0 = 100.0
 
 
-def main() -> None:
+class Locals(Enum):
+    INVESTMENT_OPPORTUNITY_SET = 1
+
+
+def run_local(local: Locals) -> None:
+    if local is not Locals.INVESTMENT_OPPORTUNITY_SET:
+        raise ValueError(f'Unknown local case: {local}')
     spec = AdvisorSpec(omega_0=1.0, c=0.0, q=2 / 3, q_dd=2.0)
     opp = build_opportunity_set(spec)
     opp = [p for p in opp if p['r_impl'] >= 0 and p['S'] >= 0.5]
@@ -71,4 +78,4 @@ def main() -> None:
 
 
 if __name__ == '__main__':
-    main()
+    run_local(local=Locals.INVESTMENT_OPPORTUNITY_SET)

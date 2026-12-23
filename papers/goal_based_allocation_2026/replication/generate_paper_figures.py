@@ -12,6 +12,7 @@ Seeds for reproducibility:
     Survived path: 370
     Stopped path:  1351
 """
+from enum import Enum
 import sys
 import argparse
 import numpy as np
@@ -783,7 +784,7 @@ def _generate_all_figures(outdir):
     return figures
 
 
-def main():
+def _figure_options():
     parser = argparse.ArgumentParser(
         description='Generate paper figures and run integration tests')
     parser.add_argument('--outdir', type=str, default=None,
@@ -793,16 +794,29 @@ def main():
                         help='Generate only figure N (1-10)')
     parser.add_argument('--test', action='store_true',
                         help='Run integration tests and generate all figures')
-    args = parser.parse_args()
+    return parser.parse_args()
 
-    outdir = figure_directory(args.outdir)
-    if args.test:
+
+class Locals(Enum):
+    FIGURES = 1
+    INTEGRATION_TESTS = 2
+
+
+def run_local(local: Locals, *, outdir=None, figure=None):
+    if __name__ == '__main__' and len(sys.argv) > 1:
+        args = _figure_options()
+        local = Locals.INTEGRATION_TESTS if args.test else Locals.FIGURES
+        outdir, figure = args.outdir, args.figure
+    if not isinstance(local, Locals):
+        raise ValueError(local)
+    outdir = figure_directory(outdir)
+    if local is Locals.INTEGRATION_TESTS:
         _, failed = local_integration_tests(outdir=outdir)
         if failed:
             raise SystemExit(1)
         return
 
-    if args.figure is not None:
+    if figure is not None:
         # Build dict but don't execute; run only the requested figure
         figures = {
             1: ('Opportunity set c=0%', lambda: figure_opportunity_set(
@@ -834,15 +848,15 @@ def main():
             10: ('Mandate comparison (analytical vs MC)', lambda: figure_mandate_comparison(
                 'mandate_comparison.png', outdir)),
         }
-        if args.figure in figures:
-            name, fn = figures[args.figure]
-            print(f'Generating figure {args.figure}: {name}')
+        if figure in figures:
+            name, fn = figures[figure]
+            print(f'Generating figure {figure}: {name}')
             fn()
         else:
-            print(f'Unknown figure {args.figure}. Available: {list(figures.keys())}')
+            print(f'Unknown figure {figure}. Available: {list(figures.keys())}')
     else:
         _generate_all_figures(outdir)
 
 
 if __name__ == '__main__':
-    main()
+    run_local(local=Locals.FIGURES)

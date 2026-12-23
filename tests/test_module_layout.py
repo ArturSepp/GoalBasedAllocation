@@ -217,7 +217,15 @@ def test_repository_dispatchers_use_current_names() -> None:
             if not _main_calls_run_local_directly(path):
                 failures.append(f"{relative}: main guard must contain only run_local(local=Locals.*)")
 
-    assert len(dispatcher_modules) == 2
+    assert set(dispatcher_modules) == {
+        "examples/getting_started/quickstart.py",
+        "examples/investment_opportunity_set.py",
+        "examples/regime_switch_smile.py",
+        "examples/terminal_wealth_distribution.py",
+        "examples/wealth_process_simulation.py",
+        "papers/goal_based_allocation_2026/replication/generate_paper_figures.py",
+        "papers/kospi_volatility_fit_jun2026/replication/run_analysis.py",
+    }
     assert not failures, failures
 
 

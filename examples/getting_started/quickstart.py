@@ -1,10 +1,17 @@
 """Deterministic first-success workflow for a balanced goal-based mandate."""
 
+from enum import Enum
 from goal_based_allocation import AdvisorSpec, compute_opportunity_point
 
 
-def main() -> None:
+class Locals(Enum):
+    QUICKSTART = 1
+
+
+def run_local(local: Locals) -> None:
     """Compute one analytical mandate and its exact buy-and-hold benchmark."""
+    if local is not Locals.QUICKSTART:
+        raise ValueError(f'Unknown local case: {local}')
     point = compute_opportunity_point(w_bd=0.35, spec=AdvisorSpec())
     if point is None:
         raise RuntimeError("balanced-mandate calibration did not converge")
@@ -30,5 +37,5 @@ def main() -> None:
     print(f"floor_protection_cost={point['floor_cost_pct']:.3%} of terminal value")
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    run_local(local=Locals.QUICKSTART)

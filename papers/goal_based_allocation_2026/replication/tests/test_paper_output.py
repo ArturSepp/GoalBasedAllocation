@@ -12,7 +12,9 @@ def producer(monkeypatch):
     """Import the repository-only script using its supported sibling imports."""
     replication = Path(__file__).resolve().parents[1]
     monkeypatch.syspath_prepend(str(replication))
-    return importlib.import_module("generate_paper_figures")
+    module = importlib.import_module("generate_paper_figures")
+    monkeypatch.setattr(module, "__name__", "__main__")
+    return module
 
 
 def test_test_mode_honors_outdir(producer, monkeypatch, tmp_path):
@@ -23,7 +25,7 @@ def test_test_mode_honors_outdir(producer, monkeypatch, tmp_path):
                         lambda outdir=None: (calls.append(outdir) or 9, 0))
     monkeypatch.setattr(sys, "argv", ["generate", "--test", "--outdir", str(destination)])
     monkeypatch.chdir(tmp_path)
-    producer.main()
+    producer.run_local(local=producer.Locals.FIGURES)
     assert calls == [destination]
     assert destination.is_dir()
     assert not (tmp_path / "figures").exists()
@@ -34,7 +36,7 @@ def test_test_failures_return_nonzero(producer, monkeypatch, tmp_path):
     monkeypatch.setattr(producer, "local_integration_tests", lambda outdir=None: (8, 1))
     monkeypatch.setattr(sys, "argv", ["generate", "--test", "--outdir", str(tmp_path)])
     with pytest.raises(SystemExit) as failure:
-        producer.main()
+        producer.run_local(local=producer.Locals.FIGURES)
     assert failure.value.code == 1
 
 
@@ -44,7 +46,7 @@ def test_default_generation_stays_external(producer, monkeypatch, tmp_path):
     calls = []
     monkeypatch.setattr(producer, "_generate_all_figures", calls.append)
     monkeypatch.setattr(sys, "argv", ["generate"])
-    producer.main()
+    producer.run_local(local=producer.Locals.FIGURES)
     assert calls == [tmp_path / "goal_based_allocation_2026" / "figures"]
 
 
@@ -56,7 +58,7 @@ def test_reject_output_in_source_or_onedrive(producer, monkeypatch, tmp_path, ch
              "onedrive": tmp_path / "OneDrive" / "figures"}[choice]
     monkeypatch.setattr(sys, "argv", ["generate", "--outdir", str(value)])
     with pytest.raises(ValueError):
-        producer.main()
+        producer.run_local(local=producer.Locals.FIGURES)
 
 
 def test_latex_figure_references_survive_move():
