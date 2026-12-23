@@ -5,6 +5,8 @@
 Implemented in [GoalBasedAllocation](https://github.com/ArturSepp/GoalBasedAllocation).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/GoalBasedAllocation/blob/main/CITATION.cff).
 
+[Publications and BibTeX](https://artursepp.github.io/ArturSepp/publications/?utm_source=github&utm_medium=readme&utm_campaign=GoalBasedAllocation&utm_content=publications) · [Research, talks and slides](https://artursepp.com/research/?utm_source=github&utm_medium=readme&utm_campaign=GoalBasedAllocation&utm_content=research)
+
 **Semi-analytical dynamic mean-variance allocation and terminal-wealth risk under regime-switching jump-diffusions**
 
 The package models two regimes and an absorbing wealth floor; it is not a discrete constrained
