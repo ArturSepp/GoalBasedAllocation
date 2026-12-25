@@ -180,7 +180,7 @@ src/goal_based_allocation/
   regime_switch_paper.py   paper-facing entry points
   run/                     source-only component runners (*_local.py; no __init__.py)
 tests/     top-level test modules (test_*.py)
-papers/    paper replication and research projects
+papers/    paper replication
 projects/  untracked working papers and research projects; never staged
 examples/  runnable examples
 ```
