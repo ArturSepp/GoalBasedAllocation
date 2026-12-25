@@ -52,7 +52,7 @@ def protected(name: str) -> bool:
     """Identify private sections even if a nested ignore rule reopens them."""
     parts = PurePosixPath(name).parts
     lower = [part.casefold() for part in parts]
-    if lower[0] == "agents":
+    if lower[0] in {"agents", "projects"}:
         return True
     if lower[0] != "papers":
         return False

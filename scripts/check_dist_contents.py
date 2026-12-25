@@ -8,7 +8,7 @@ import tarfile
 import zipfile
 from pathlib import Path
 
-PROHIBITED_ROOTS = (".idea/", "agents/", "paper_code/", "papers/")
+PROHIBITED_ROOTS = (".idea/", "agents/", "paper_code/", "papers/", "projects/")
 PROHIBITED_PACKAGE_ROOTS = ("goal_based_allocation/run/",)
 PROHIBITED_SOURCE_ROOTS = ("src/goal_based_allocation/run/",)
 

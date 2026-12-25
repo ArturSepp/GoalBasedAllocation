@@ -151,6 +151,9 @@ not authorise adding those dependencies to core or importing them at package roo
 
 ## Paper workspace policy (GBA override)
 
+Follow `$oss-quant-stack` A7 for the distinction between manuscripts with a venue
+and work in `projects/`, and for the boundary between repository and workspace tests.
+
 - Follow `papers/AGENTS.md` for the six-section layout and exact publication policy.
   Existing main-paper and KOSPI assets stay tracked; new assets require approval.
 - Paper-specific records belong in ignored `papers/<paper_id>/agents/`, overriding
@@ -178,6 +181,7 @@ src/goal_based_allocation/
   run/                     source-only component runners (*_local.py; no __init__.py)
 tests/     top-level test modules (test_*.py)
 papers/    paper replication and research projects
+projects/  untracked working papers and research projects; never staged
 examples/  runnable examples
 ```
 
