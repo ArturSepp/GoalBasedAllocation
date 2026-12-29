@@ -64,7 +64,7 @@ remove the mark once it has.
 ## Goal-based investing and asset allocation
 
 - Das, S., Markowitz, H., Scheid, J., and Statman, M. (2010). Portfolio Optimization with Mental Accounts. *Journal of Financial and Quantitative Analysis*, 45(2), 311–334. [DOI: 10.1017/S0022109010000141](https://doi.org/10.1017/S0022109010000141).
-- Sepp, A., Hansen, E., and Kastenholz, M. (2026). Capital Market Assumptions and Strategic Asset Allocation Using Multi-Asset Tradable Factors. *The Journal of Portfolio Management*. Published online 24 December 2026. [DOI: 10.3905/jpm.2026.108](https://doi.org/10.3905/jpm.2026.108). [SSRN supplement 6785958](https://ssrn.com/abstract=6785958).
+- Sepp, A., Hansen, E. H., and Kastenholz, M. (2027). Capital Market Assumptions and Strategic Asset Allocation Using Multi-Asset Tradable Factors. *The Journal of Portfolio Management*. Forthcoming in March 2027. [DOI: 10.3905/jpm.2026.108](https://doi.org/10.3905/jpm.2026.108). [SSRN supplement 6785958](https://ssrn.com/abstract=6785958).
 - Sepp, A., Ossa, I., and Kastenholz, M. (2026). Robust Optimization of Strategic and Tactical Asset Allocation for Multi-Asset Portfolios. *The Journal of Portfolio Management*, 52(4), 86–120. [DOI: 10.3905/jpm.2025.1.806](https://doi.org/10.3905/jpm.2025.1.806).
 
 ## Software

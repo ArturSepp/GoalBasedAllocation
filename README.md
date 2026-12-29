@@ -130,8 +130,8 @@ Cont, R. and Tankov, P. (2009), *Constant proportion portfolio insurance in the 
 in asset prices*, Mathematical Finance 19(3), 379–401; Abate, J. and Whitt, W. (1995), *Numerical
 inversion of Laplace transforms of probability distributions*, ORSA Journal on Computing 7(1),
 36–43; and the multi-asset allocation frameworks of Sepp, Ossa and Kastenholz (2026, Journal of
-Portfolio Management 52(4), 86–120) and [Sepp, Hansen and Kastenholz (2026, The Journal
-of Portfolio Management)](https://www.pm-research.com/content/iijpormgmt/early/2026/12/24/jpm2026108). The [bibliography](docs/bibliography.md) carries the full list.
+Portfolio Management 52(4), 86–120) and [Sepp, Hansen and Kastenholz (2027, forthcoming in The
+Journal of Portfolio Management)](https://doi.org/10.3905/jpm.2026.108). The [bibliography](docs/bibliography.md) carries the full list.
 
 ## Overview
 
